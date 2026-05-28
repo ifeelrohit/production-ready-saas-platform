@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: vyaparai-crm-api
+    env: docker
+    rootDir: backend
+    plan: starter
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: MSG91_AUTH_KEY
+        sync: false
+      - key: RAZORPAY_KEY_ID
+        sync: false
+      - key: RAZORPAY_KEY_SECRET
+        sync: false
+  - type: web
+    name: vyaparai-crm-web
+    env: docker
+    rootDir: frontend
+    plan: starter
